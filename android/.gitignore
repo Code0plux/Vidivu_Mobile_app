@@ -18,6 +18,7 @@ flutter_*.png
 coverage/
 
 /android/
+
 # Android related
 android/.gradle/
 android/local.properties

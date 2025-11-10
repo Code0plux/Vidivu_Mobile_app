@@ -5,7 +5,7 @@ ThemeData lightMode = ThemeData(
   textTheme:
       GoogleFonts.nunitoTextTheme().apply(bodyColor: const Color(0xff030229)),
     colorScheme: ColorScheme.light(
-      surface: Colors.grey.shade300,
+      surface: Color.fromARGB(224, 88, 192, 40),
       primary: Colors.grey.shade500,
       secondary: Colors.grey.shade200,
       tertiary: Colors.grey.shade700,
