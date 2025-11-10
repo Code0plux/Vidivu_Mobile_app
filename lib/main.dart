@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'core/presentation/pages/home_page.dart';
+import 'package:vidivu_app/core/presentation/pages/home_page.dart';
 import 'theme/light_mode.dart';
 
 import 'auth/presentation/pages/auth_page.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 

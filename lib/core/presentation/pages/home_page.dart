@@ -34,12 +34,22 @@ class _HomePageState extends State<HomePage> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Padding(
-                padding: EdgeInsets.only(top: screenHeight * 0.045, bottom: screenHeight * 0.065),
-                child: Text("EVERYTHING. EVERYWHERE. ALL AT ONE PLACE.",
+                padding: EdgeInsets.only(top: screenHeight * 0.045, bottom: screenHeight * 0.015),
+                child: Text("HELLO THERE, USER!",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                         color: Theme.of(context).colorScheme.inversePrimary,
                         fontSize: 24,
+                        fontWeight: FontWeight.bold)),
+              ),
+
+              Padding(
+                padding: EdgeInsets.only(top: screenHeight * 0.025, bottom: screenHeight * 0.065),
+                child: Text("EVERYTHING. EVERYWHERE. ALL AT ONE PLACE.",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.inversePrimary,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold)),
               ),
 
