@@ -1,75 +1,14 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.buildlog/
-.svn/
-*.tmp
-
-# Flutter/Dart/Pub related
-.dart_tool/
-.packages
-.pub/
-build/
-flutter_*.png
-coverage/
-
-/android/
-
-# Android related
-android/.gradle/
-android/local.properties
-android/key.properties
-android/app/*.iml
-android/captures/
-android/.idea/
-android/app/build/
-android/app/release/
-android/app/profile/
+gradle-wrapper.jar
+/.gradle
+/captures/
+/gradlew
+/gradlew.bat
+/local.properties
 GeneratedPluginRegistrant.java
+.cxx/
 
-# iOS related
-ios/.generated/
-ios/Flutter/.last_build_id
-ios/Flutter/Flutter.framework
-ios/Flutter/Flutter.podspec
-ios/ServiceDefinitions.json
-ios/Runner/GeneratedPluginRegistrant.*
-ios/Pods/
-ios/.symlinks/
-ios/build/
-
-# Web related
-web/.dart_tool/
-web/.packages
-web/build/
-
-# Windows related
-windows/flutter/ephemeral/
-
-# macOS related
-macos/Flutter/ephemeral/
-
-# Linux related
-linux/flutter/ephemeral/
-
-# Keys & keystore
+# Remember to never publicly share your keystore.
+# See https://flutter.dev/to/reference-keystore
 key.properties
 **/*.keystore
 **/*.jks
-
-# Plugin dependencies
-.flutter-plugins
-.flutter-plugins-dependencies
-
-# IntelliJ/VSCode
-.idea/
-.vscode/
-*.iml
-
-# Symbolic links, test outputs
-.dart_tool/
-test_output/

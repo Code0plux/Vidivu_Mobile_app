@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:vidivu_app/core/data/hackerNews_service.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:vidivu_app/core/presentation/pages/topic_page.dart';
 
 class TopicTile extends StatefulWidget {
   const TopicTile({super.key});
@@ -50,7 +50,8 @@ class _TopicTileState extends State<TopicTile> {
           width: screenWidth * 0.95,
           decoration: BoxDecoration(
               border: Border.all(color: Theme.of(context).colorScheme.primary),
-              borderRadius: BorderRadius.circular(24.0)),
+              borderRadius: BorderRadius.circular(24.0),
+              ),
           child: (dailyTopic == null)
               ? Center(
                   child: CircularProgressIndicator(),
@@ -70,7 +71,7 @@ class _TopicTileState extends State<TopicTile> {
                                 Theme.of(context).colorScheme.inversePrimary),
                       ),
                     ),
-                    Padding(
+                    /*Padding(
                       padding: const EdgeInsets.only(
                           left: 8.0, right: 6.0, bottom: 12.0),
                       child: Text(
@@ -101,7 +102,32 @@ class _TopicTileState extends State<TopicTile> {
                               fontWeight: FontWeight.bold,
                               color:
                                   Theme.of(context).colorScheme.inversePrimary),),
-                    ),)
+                    ),)*/
+
+                    Center(
+                      child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => TopicPage()));
+                          },
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text("MORE",
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .inversePrimary)),
+                              Icon(
+                                Icons.arrow_forward,
+                                color: Theme.of(context).colorScheme.secondary,
+                              )
+                            ],
+                          )),
+                    )
                   ],
                 ),
         ),

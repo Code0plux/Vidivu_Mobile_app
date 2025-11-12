@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:vidivu_app/core/components/feature_tile_1.dart';
 import '/core/components/topic_tile.dart';
 import '/components/drawer_widget.dart';
 
@@ -12,7 +14,6 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
-
     var screenSize = MediaQuery.of(context).size;
 
     var screenHeight = screenSize.height;
@@ -22,7 +23,8 @@ class _HomePageState extends State<HomePage> {
         endDrawer: DrawerWidget(),
         appBar: AppBar(
           title: Text("Vidivu",
-              style: TextStyle(
+              style: GoogleFonts.instrumentSerif(
+                  fontSize: 24,
                   color: Theme.of(context).colorScheme.inversePrimary,
                   fontWeight: FontWeight.bold)),
           backgroundColor: Colors.transparent,
@@ -34,23 +36,27 @@ class _HomePageState extends State<HomePage> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Padding(
-                padding: EdgeInsets.only(top: screenHeight * 0.045, bottom: screenHeight * 0.015),
-                child: Text("HELLO THERE, USER!",
+                padding: EdgeInsets.only(
+                    top: screenHeight * 0.045, bottom: screenHeight * 0.015),
+                child: Text("Hello There, USER!",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                         color: Theme.of(context).colorScheme.inversePrimary,
                         fontSize: 24,
-                        fontWeight: FontWeight.bold)),
+                        fontWeight: FontWeight.w500,
+                        shadows: [Shadow(color: Theme.of(context).colorScheme.secondary.withOpacity(0.7), blurRadius: 10.0)])),
               ),
-
               Padding(
-                padding: EdgeInsets.only(top: screenHeight * 0.025, bottom: screenHeight * 0.065),
+                padding: EdgeInsets.only(
+                    top: screenHeight * 0.025, bottom: screenHeight * 0.065, left: screenWidth * 0.015, right: screenHeight * 0.015),
                 child: Text("EVERYTHING. EVERYWHERE. ALL AT ONE PLACE.",
+                    softWrap: true,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: GoogleFonts.instrumentSerif(
+                        fontSize: 24,
                         color: Theme.of(context).colorScheme.inversePrimary,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold)),
+                        fontWeight: FontWeight.bold,
+                        shadows: [Shadow(color: Theme.of(context).colorScheme.secondary.withOpacity(0.7), blurRadius: 10.0)])),
               ),
 
               /*Padding(
@@ -63,6 +69,27 @@ class _HomePageState extends State<HomePage> {
               ) --ADD TO AUTH PAGE LATER-- */
 
               TopicTile(),
+
+              SizedBox(height: screenHeight * 0.065),
+
+              HomeFeatureTile(
+                  title: "Problem Solving",
+                  description: "Dive deeper into problem-solving, with problems being updated everyday!",
+                  imagePath: '',
+                  onTap: () {
+                    
+                  },
+              ),
+          
+
+              HomeFeatureTile(
+                  title: "Academic Resources",
+                  description: "Find every question paper and notes you'll ever need, here.",
+                  imagePath: '',
+                  onTap: () {
+                    
+                  },
+                  ),
             ],
           ),
         ));

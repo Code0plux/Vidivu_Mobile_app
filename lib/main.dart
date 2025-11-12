@@ -3,6 +3,7 @@ import 'package:vidivu_app/core/presentation/pages/home_page.dart';
 import 'theme/light_mode.dart';
 
 import 'auth/presentation/pages/auth_page.dart';
+import 'theme/neon_mode.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: lightMode,
+      theme: neonMode,
       home: const HomePage(),
     );
   }

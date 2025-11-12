@@ -22,7 +22,7 @@ class FeatureTile extends StatelessWidget {
           feature,
           style: TextStyle(
             color: Theme.of(context).colorScheme.inversePrimary,
-            fontSize: 18,
+            fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
         ),

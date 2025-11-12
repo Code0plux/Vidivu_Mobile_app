@@ -9,6 +9,8 @@ class DrawerWidget extends StatefulWidget {
 }
 
 class _DrawerWidgetState extends State<DrawerWidget> {
+  void logout() {}
+
   @override
   Widget build(BuildContext context) {
     var screenSize = MediaQuery.of(context).size;
@@ -38,14 +40,43 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                     fontWeight: FontWeight.bold),
               ),
             ),
-
-            FeatureTile(feature: "ACADEMIC RESOURCES", icon: Icon(Icons.book, color: Theme.of(context).colorScheme.inversePrimary,)),
-
-            FeatureTile(feature: "PROBLEM SOLVING", icon: Icon(Icons.computer, color: Theme.of(context).colorScheme.inversePrimary)),
-
-            FeatureTile(feature: "PROJECT GUIDELINES", icon: Icon(Icons.work, color: Theme.of(context).colorScheme.inversePrimary)),
-
-            FeatureTile(feature: "SENIOR'S EXPERIENCE", icon: Icon(Icons.accessibility_new, color: Theme.of(context).colorScheme.inversePrimary)),
+            FeatureTile(
+                feature: "ACADEMIC RESOURCES",
+                icon: Icon(
+                  Icons.book,
+                  color: Theme.of(context).colorScheme.inversePrimary,
+                )),
+            FeatureTile(
+                feature: "PROBLEM SOLVING",
+                icon: Icon(Icons.computer,
+                    color: Theme.of(context).colorScheme.inversePrimary)),
+            FeatureTile(
+                feature: "PROJECT GUIDELINES",
+                icon: Icon(Icons.work,
+                    color: Theme.of(context).colorScheme.inversePrimary)),
+            FeatureTile(
+                feature: "SENIOR'S EXPERIENCE",
+                icon: Icon(Icons.accessibility_new,
+                    color: Theme.of(context).colorScheme.inversePrimary)),
+            Spacer(),
+            Padding(
+              padding: EdgeInsets.only(bottom: screenHeight * 0.024),
+              child: GestureDetector(
+                  onTap: logout,
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.logout,
+                      color: Colors.redAccent,
+                    ),
+                    title: Text(
+                      "LOGOUT",
+                      style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.redAccent,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  )),
+            )
           ],
         ),
       ),

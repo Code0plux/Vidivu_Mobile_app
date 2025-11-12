@@ -11,5 +11,5 @@ ThemeData lightMode = ThemeData(
       tertiary: Colors.grey.shade700,
       inversePrimary: Colors.grey.shade700,
     ),
-    scaffoldBackgroundColor: const Color.fromARGB(224, 234, 249, 227)
+    scaffoldBackgroundColor: const Color.fromARGB(255, 183, 243, 155)
     );
