@@ -36,7 +36,7 @@ class _HomeFeatureTileState extends State<HomeFeatureTile> {
                 fit: BoxFit.fill,
                 opacity: 0.6,
                 repeat: ImageRepeat.noRepeat),
-                boxShadow: [BoxShadow(color: Theme.of(context).colorScheme.inversePrimary.withOpacity(0.7),blurRadius: 12.0, offset: const Offset(0, 8))],
+                boxShadow: [BoxShadow(color: Theme.of(context).colorScheme.inversePrimary.withOpacity(0.7),blurRadius: 8.0, offset: const Offset(0, 6))],
             ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:vidivu_app/core/data/hackerNews_service.dart';
 import 'package:vidivu_app/core/presentation/pages/topic_page.dart';
 
@@ -49,9 +50,9 @@ class _TopicTileState extends State<TopicTile> {
         Container(
           width: screenWidth * 0.95,
           decoration: BoxDecoration(
-              border: Border.all(color: Theme.of(context).colorScheme.primary),
-              borderRadius: BorderRadius.circular(24.0),
-              ),
+            border: Border.all(color: Theme.of(context).colorScheme.primary),
+            borderRadius: BorderRadius.circular(24.0),
+          ),
           child: (dailyTopic == null)
               ? Center(
                   child: CircularProgressIndicator(),
@@ -71,46 +72,12 @@ class _TopicTileState extends State<TopicTile> {
                                 Theme.of(context).colorScheme.inversePrimary),
                       ),
                     ),
-                    /*Padding(
-                      padding: const EdgeInsets.only(
-                          left: 8.0, right: 6.0, bottom: 12.0),
-                      child: Text(
-                        softWrap: true,
-                        dailyTopic!['description'],
-                        style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color:
-                                Theme.of(context).colorScheme.inversePrimary),
-                      ),
-                    ),
-                    GestureDetector(onTap: () async {
-                      final Uri url = Uri.parse(dailyTopic!['links'][0]['url']);
-
-                      if (await canLaunchUrl(url)) {
-                        await launchUrl(url,
-                            mode: LaunchMode.externalApplication);
-                      } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text("Couldn't Open URL.")));
-                      }
-                    }, child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text("Read More", style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color:
-                                  Theme.of(context).colorScheme.inversePrimary),),
-                    ),)*/
-
                     Center(
                       child: ElevatedButton(
                           onPressed: () {
                             Navigator.push(
                                 context,
-                                MaterialPageRoute(
-                                    builder: (context) => TopicPage()));
+                                MaterialPageRoute(builder: (context) => TopicPage(dailyTopic: dailyTopic)));
                           },
                           child: Row(
                             mainAxisSize: MainAxisSize.min,

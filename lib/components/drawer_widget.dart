@@ -1,5 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vidivu_app/core/components/feature_tile.dart';
+
+import '../theme/theme_cubit.dart';
 
 class DrawerWidget extends StatefulWidget {
   const DrawerWidget({super.key});
@@ -9,10 +13,15 @@ class DrawerWidget extends StatefulWidget {
 }
 
 class _DrawerWidgetState extends State<DrawerWidget> {
+
+  ThemeCubit theme = ThemeCubit();
   void logout() {}
 
   @override
   Widget build(BuildContext context) {
+
+    final themeCubit = context.watch<ThemeCubit>();
+
     var screenSize = MediaQuery.of(context).size;
 
     var screenHeight = screenSize.height;
@@ -59,6 +68,10 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                 icon: Icon(Icons.accessibility_new,
                     color: Theme.of(context).colorScheme.inversePrimary)),
             Spacer(),
+            
+            CupertinoSwitch(value: context.watch<ThemeCubit>().isDarkMode,  onChanged: (bool value) {
+              context.read<ThemeCubit>().toggleTheme();
+            }),
             Padding(
               padding: EdgeInsets.only(bottom: screenHeight * 0.024),
               child: GestureDetector(
