@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../theme/theme_cubit.dart';
 
 class HomeFeatureTile extends StatefulWidget {
 
@@ -17,6 +20,9 @@ class _HomeFeatureTileState extends State<HomeFeatureTile> {
   
   @override
   Widget build(BuildContext context) {
+
+    final bool isDarkMode = context.read<ThemeCubit>().isDarkMode;
+
     var screenSize = MediaQuery.of(context).size;
 
     var screenHeight = screenSize.height;
@@ -46,7 +52,7 @@ class _HomeFeatureTileState extends State<HomeFeatureTile> {
               padding: const EdgeInsets.only(left: 18.0),
               child: Text(widget.title,
                   style: TextStyle(
-                      color: Theme.of(context).colorScheme.secondary,
+                      color: !isDarkMode ? Theme.of(context).colorScheme.inversePrimary :Theme.of(context).colorScheme.secondary,
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       shadows: [Shadow(color: Theme.of(context).colorScheme.secondary.withOpacity(0.7), blurRadius: 10.0)])),
@@ -57,7 +63,7 @@ class _HomeFeatureTileState extends State<HomeFeatureTile> {
                   widget.description,
                   softWrap: true,
                   style: TextStyle(
-                    color: Theme.of(context).colorScheme.secondary,
+                    color: !isDarkMode ? Theme.of(context).colorScheme.inversePrimary : Theme.of(context).colorScheme.secondary,
                     fontSize: 14,
                     shadows: [Shadow(color: Theme.of(context).colorScheme.secondary.withOpacity(0.7), blurRadius: 10.0)]
                   )),
@@ -71,7 +77,8 @@ class _HomeFeatureTileState extends State<HomeFeatureTile> {
                       Text("GO",
                           style: TextStyle(
                               fontSize: 16,
-                              color:
+                              color: isDarkMode ? 
+                                  Theme.of(context).colorScheme.secondary :
                                   Theme.of(context).colorScheme.inversePrimary)),
                       Icon(
                         Icons.arrow_forward,

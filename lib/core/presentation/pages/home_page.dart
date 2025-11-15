@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:vidivu_app/core/components/feature_tile_1.dart';
+import 'package:vidivu_app/features/presentation/pages/resources_page.dart';
 import '/core/components/topic_tile.dart';
 import '/components/drawer_widget.dart';
 
@@ -79,6 +80,15 @@ class _HomePageState extends State<HomePage> {
               
                   SizedBox(height: screenHeight * 0.065),
               
+
+                  HomeFeatureTile(
+                      title: "Academic Resources",
+                      description: "Find every question paper and notes you'll ever need, here.",
+                      imagePath: '',
+                      onTap: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (context) => const ResourcesPage(feature: "Academic Resources")));
+                      },
+                  ),
                   HomeFeatureTile(
                       title: "Problem Solving",
                       description: "Dive deeper into problem-solving, with problems being updated everyday!",
@@ -87,16 +97,6 @@ class _HomePageState extends State<HomePage> {
                         
                       },
                   ),
-              
-              
-                  HomeFeatureTile(
-                      title: "Academic Resources",
-                      description: "Find every question paper and notes you'll ever need, here.",
-                      imagePath: '',
-                      onTap: () {
-                        
-                      },
-                      ),
                 ],
               ),
             ),
