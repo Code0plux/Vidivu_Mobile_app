@@ -13,7 +13,7 @@ class AuthService {
     required String lastName,
     required String role,
   }) async {
-    final url = Uri.parse('${api_url.baseUrl}/api/auth/register');
+    final url = Uri.parse('${ApiUrl.baseUrl}/api/auth/register');
     final response = await post(
       url,
       headers: {'Content-Type': 'application/json'},
@@ -36,8 +36,7 @@ class AuthService {
   }
 
 Future<User?> loginUser(String email, String password) async {
-  final url = Uri.parse('${api_url.baseUrl}/api/auth/login');
-  print("Sending POST to: $url");
+  final url = Uri.parse('${ApiUrl.baseUrl}/api/auth/login');
 
   final response = await http.post(
     url,
@@ -45,15 +44,12 @@ Future<User?> loginUser(String email, String password) async {
     body: jsonEncode({'email': email, 'password': password}),
   );
 
-  print("Response Code: ${response.statusCode}");
-  print("Response Body: ${response.body}");
 
   if (response.statusCode == 200) {
     final data = jsonDecode(response.body);
     final token = data['token'];
 
     await TokenService.saveToken(token);
-    print("Token saved successfully.");
 
     return User.fromJson(data['user']);
   } else {

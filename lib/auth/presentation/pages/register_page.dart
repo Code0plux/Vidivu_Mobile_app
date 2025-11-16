@@ -52,7 +52,6 @@ class _RegisterPageState extends State<RegisterPage> {
         role: role,
       );
      
-      print("Registered user: ${user?.email}");
            Navigator.push(context,
                         MaterialPageRoute(
                         builder: (context) =>
@@ -60,7 +59,6 @@ class _RegisterPageState extends State<RegisterPage> {
                           ),
                         );
     } catch (e) {
-      print("Registration error: $e");
     } finally {
       setState(() => isLoading = false);
     }

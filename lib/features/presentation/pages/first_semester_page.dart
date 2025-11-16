@@ -9,24 +9,42 @@ class FirstSemesterPage extends StatefulWidget {
 }
 
 class _FirstSemesterPageState extends State<FirstSemesterPage> {
+
+  void countMaterials() {
+
+  }
+
+  void countPapers() {
+
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        ResourceTile(
-          subject: "Data Structures",
-          subjectCode: "CA3101",
-          materials: 5,
-          papers: 2,
-        ),
-
-        ResourceTile(
-          subject: "Database Technologies",
-          subjectCode: "CA3102",
-          materials: 1,
-          papers: 1,
-        )
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          ResourceTile(
+            subject: "Data Structures",
+            subjectCode: "CA3101",
+            materials: 5,
+            papers: 2,
+          ),
+      
+          ResourceTile(
+            subject: "Database Technologies",
+            subjectCode: "CA3102",
+            materials: 1,
+            papers: 1,
+          ),
+      
+          ResourceTile(
+            subject: "Java Programming",
+            subjectCode: "CA3103",
+            materials: 0,
+            papers: 5,
+          )
+        ],
+      ),
     );
   }
 }

@@ -39,7 +39,7 @@ class _LoginPageState extends State<LoginPage> {
       setState(() => isLoading = false);
       return;
     }
-  Text("🌐 Sending request to ${api_url.baseUrl}/api/auth/login", style: TextStyle(
+  Text("🌐 Sending request to ${ApiUrl.baseUrl}/api/auth/login", style: TextStyle(
                   fontSize: 16,
                   color: Theme.of(context).colorScheme.inversePrimary));
 

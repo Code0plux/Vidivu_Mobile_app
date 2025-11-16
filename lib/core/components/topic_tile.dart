@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:page_transition/page_transition.dart';
-import 'package:vidivu_app/core/data/hackerNews_service.dart';
+import 'package:vidivu_app/core/data/hackernews_service.dart';
 import 'package:vidivu_app/core/presentation/pages/topic_page.dart';
 
 class TopicTile extends StatefulWidget {

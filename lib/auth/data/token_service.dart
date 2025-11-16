@@ -23,7 +23,6 @@ class TokenService {
   static Future<bool> isLoggedIn() async {
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString(_tokenKey);
-    print("🔍 Checking token validity: $token");
 
     if (token == null || token.isEmpty) {
       return false;

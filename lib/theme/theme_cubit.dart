@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vidivu_app/theme/neon_mode.dart';
-import '/theme/dark_mode.dart';
 
 import 'light_mode.dart';
 

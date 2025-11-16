@@ -29,7 +29,6 @@ class _DrawerWidgetState extends State<DrawerWidget> {
       child: Drawer(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
               padding: EdgeInsets.only(
@@ -67,21 +66,21 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                 icon: Icon(Icons.accessibility_new,
                     color: Theme.of(context).colorScheme.inversePrimary)),
             Spacer(),
-            Row(
-              children: [
-                Text(
-                  "Dark Mode",
-                  style: TextStyle(
-                      color: themeCubit.isDarkMode
-                          ? Theme.of(context).colorScheme.secondary
-                          : Theme.of(context).colorScheme.inversePrimary),
-                ),
-                CupertinoSwitch(
-                    value: context.watch<ThemeCubit>().isDarkMode,
-                    onChanged: (bool value) {
-                      context.read<ThemeCubit>().toggleTheme();
-                    }),
-              ],
+
+            ListTile(
+              title: Text(
+              "Dark Mode",
+              style: TextStyle(
+                  color: themeCubit.isDarkMode
+                      ? Theme.of(context).colorScheme.secondary
+                      : Theme.of(context).colorScheme.inversePrimary,
+                  fontWeight: themeCubit.isDarkMode ? FontWeight.normal : FontWeight.bold),
+            ),
+            trailing: CupertinoSwitch(
+                value: context.watch<ThemeCubit>().isDarkMode,
+                onChanged: (bool value) {
+                  context.read<ThemeCubit>().toggleTheme();
+                }),
             ),
             Padding(
               padding: EdgeInsets.only(bottom: screenHeight * 0.024),
