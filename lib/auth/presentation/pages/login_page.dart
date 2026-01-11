@@ -1,5 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:vidivu_app/auth/data/auth_service.dart';
 import 'package:vidivu_app/auth/presentation/pages/register_page.dart';
@@ -25,61 +26,84 @@ class _LoginPageState extends State<LoginPage> {
   final AuthService _authService = AuthService();
 
   bool isLoading = false;
+  String? emailError;
+  String? passwordError;
+  String? generalError;
 
-  void login() async  {
+  bool _isValidEmail(String email) {
+    return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email);
+  }
+
+  String _getErrorMessage(String error) {
+    // Decode HTML entities
+    String decodedError = error.replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+    
+    if (decodedError.toLowerCase().contains('invalid credentials')) {
+      return 'Invalid credentials';
+    } else if (decodedError.toLowerCase().contains('401') || 
+               decodedError.toLowerCase().contains('unauthorized')) {
+      return 'Invalid credentials';
+    } else if (decodedError.toLowerCase().contains('400') || 
+               decodedError.toLowerCase().contains('bad request')) {
+      return 'Invalid input. Please check your details';
+    } else if (decodedError.toLowerCase().contains('500')) {
+      return 'Server error. Please try again later';
+    } else if (decodedError.toLowerCase().contains('network') || 
+               decodedError.toLowerCase().contains('connection')) {
+      return 'Network error. Check your connection';
+    }
+    return 'Login failed. Please try again';
+  }
+
+  void login() async {
+    FocusScope.of(context).unfocus();
+    
+    setState(() {
+      emailError = null;
+      passwordError = null;
+      generalError = null;
+    });
+
     final String email = emailController.text.trim();
     final String password = passwordController.text.trim();
 
-    setState(() => isLoading = true);
-
-    if (email.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Email and password cannot be empty")),
-      );
-      setState(() => isLoading = false);
+    // Validation
+    if (email.isEmpty) {
+      setState(() => emailError = "Email cannot be empty");
       return;
     }
-  Text("🌐 Sending request to ${ApiUrl.baseUrl}/api/auth/login", style: TextStyle(
-                  fontSize: 16,
-                  color: Theme.of(context).colorScheme.inversePrimary));
+
+    if (!_isValidEmail(email)) {
+      setState(() => emailError = "Please enter a valid email address");
+      return;
+    }
+
+    if (password.isEmpty) {
+      setState(() => passwordError = "Password cannot be empty");
+      return;
+    }
+
+    if (password.length < 6) {
+      setState(() => passwordError = "Password must be at least 6 characters");
+      return;
+    }
+
+    setState(() => isLoading = true);
 
     try {
-      Text("➡️ Logging in with $email", style: TextStyle(
-                  fontSize: 16,
-                  color: Theme.of(context).colorScheme.inversePrimary));
       final user = await _authService.loginUser(email, password);
 
       if (user != null) {
-        Text("✅ Logged in as: ${user.email}", style: TextStyle(
-                  fontSize: 16,
-                  color: Theme.of(context).colorScheme.inversePrimary));
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Welcome ${user.firstName}!")),
-        );
-           Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                HomePage(),
-                          ),
-                        );
-      } else {
-        Text("No user returned from login.", style: TextStyle(
-                  fontSize: 16,
-                  color: Theme.of(context).colorScheme.inversePrimary));
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Login failed, please try again.")),
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const HomePage()),
         );
       }
     } catch (e) {
-      Text("Login error: $e", style: TextStyle(
-                  fontSize: 16,
-                  color: Theme.of(context).colorScheme.inversePrimary));
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Error: $e",style: TextStyle(
-                  fontSize: 16,
-                  color: Theme.of(context).colorScheme.inversePrimary))),
-      );
+      setState(() => generalError = _getErrorMessage(e.toString()));
+      Timer(const Duration(seconds: 3), () {
+        if (mounted) setState(() => generalError = null);
+      });
     } finally {
       setState(() => isLoading = false);
     }
@@ -94,91 +118,126 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    var screenSize = MediaQuery.of(context).size;
-
-    var screenWidth = screenSize.width;
-    var screenHeight = screenSize.height;
-
-    return Scaffold(
-        body: SafeArea(
-            child: Center(
-                child: SingleChildScrollView(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Padding(
-            padding: EdgeInsets.only(
-                top: screenHeight * 0.05, bottom: screenHeight * 0.015),
-            child: Text(
-              "VIDIVU",
-              style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  color: Theme.of(context).colorScheme.inversePrimary),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.only(
-                top: screenHeight * 0.005, bottom: screenHeight * 0.015),
-            child: Text(
-              textAlign: TextAlign.center,
-              "Welcome Back! Log In To Your Account.",
-              style: TextStyle(
-                  fontSize: 20,
-                  color: Theme.of(context).colorScheme.inversePrimary),
-            ),
-          ),
-          SizedBox(height: screenHeight * 0.045),
-          TextFieldWidget(
-              controller: emailController,
-              hintText: "E - Mail",
-              isObscureText: false),
-          SizedBox(height: screenHeight * 0.025),
-          TextFieldWidget(
-              controller: passwordController,
-              hintText: "Password",
-              isObscureText: true),
-          SizedBox(height: screenHeight * 0.045),
-          ButtonWidget(onTap: login, text: "Login"),
-          SizedBox(height: screenHeight * 0.025),
-          Row(
+  return Scaffold(
+  resizeToAvoidBottomInset: false, // <-- prevent full relayout
+  body: SafeArea(
+    child: AnimatedPadding(
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOut,
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Padding(
-                padding: EdgeInsets.only(
-                    top: screenHeight * 0.005, bottom: screenHeight * 0.015),
-                child: Text(
-                  textAlign: TextAlign.center,
-                  "Don't have an Account?",
-                  style: TextStyle(
-                      fontSize: 14,
-                      color: Theme.of(context).colorScheme.inversePrimary),
+              const SizedBox(height: 40),
+              Text(
+                "VIDIVU",
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.inversePrimary,
                 ),
               ),
-              SizedBox(width: screenWidth * 0.025),
-              GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => RegisterPage(
-                                togglePages: widget.togglePages,
-                              )));
-                },
-                child: Padding(
-                  padding: EdgeInsets.only(
-                      top: screenHeight * 0.005, bottom: screenHeight * 0.015),
-                  child: const Text(
-                    textAlign: TextAlign.center,
-                    "Create one!",
-                    style: TextStyle(fontSize: 14, color: Colors.lightBlue),
+              const SizedBox(height: 12),
+              Text(
+                "Welcome Back! Log In To Your Account.",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 20,
+                  color: Theme.of(context).colorScheme.inversePrimary,
+                ),
+              ),
+              const SizedBox(height: 36),
+              TextFieldWidget(
+                controller: emailController,
+                hintText: "E - Mail",
+                isObscureText: false,
+              ),
+              if (emailError != null)
+                Container(
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.only(top: 4, left: 12),
+                  child: Text(
+                    emailError!,
+                    style: TextStyle(color: Colors.red.shade600, fontSize: 12),
                   ),
                 ),
+              const SizedBox(height: 20),
+              TextFieldWidget(
+                controller: passwordController,
+                hintText: "Password",
+                isObscureText: true,
+              ),
+              if (passwordError != null)
+                Container(
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.only(top: 4, left: 12),
+                  child: Text(
+                    passwordError!,
+                    style: TextStyle(color: Colors.red.shade600, fontSize: 12),
+                  ),
+                ),
+              const SizedBox(height: 36),
+              ButtonWidget(onTap: login, text: "Login", isLoading: isLoading),
+              if (generalError != null)
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  margin: const EdgeInsets.only(top: 16),
+                  decoration: BoxDecoration(
+                    color: Colors.red.shade50,
+                    border: Border.all(color: Colors.red.shade300),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    generalError!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.red.shade700, fontSize: 14),
+                  ),
+                ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Don't have an Account?",
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Theme.of(context).colorScheme.inversePrimary,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => RegisterPage(
+                            togglePages: widget.togglePages,
+                          ),
+                        ),
+                      );
+                    },
+                    child: const Text(
+                      "Create one!",
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.lightBlue,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
-          )
-        ],
+          ),
+        ),
       ),
-    ))));
+    ),
+  ),
+);
+
   }
 }
