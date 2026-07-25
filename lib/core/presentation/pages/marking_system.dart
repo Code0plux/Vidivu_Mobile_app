@@ -235,7 +235,8 @@ class _MarkingSystemPageState extends State<MarkingSystemPage> {
   }
 
   void _removeCourse(String id) {
-    _getSemester(activeSemester).courses.removeWhere((c) => c.id == id);
+    final semester = _getSemester(activeSemester);
+    semester.courses.removeWhere((c) => c.id == id);
     setState(() {});
   }
 
@@ -321,23 +322,26 @@ class _MarkingSystemPageState extends State<MarkingSystemPage> {
                 children: [
                   const Text('Select Semester', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    children: List.generate(4, (index) {
-                      final sem = index + 1;
-                      return FilterChip(
-                        label: Text('Sem $sem'),
-                        selected: activeSemester == sem,
-                        onSelected: (selected) {
-                          setState(() {
-                            activeSemester = sem;
-                            if (!selectedSemesters.contains(sem)) {
-                              selectedSemesters.add(sem);
-                            }
-                          });
-                        },
-                      );
-                    }),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Wrap(
+                      spacing: 8,
+                      children: List.generate(4, (index) {
+                        final sem = index + 1;
+                        return FilterChip(
+                          label: Text('Sem $sem'),
+                          selected: activeSemester == sem,
+                          onSelected: (selected) {
+                            setState(() {
+                              activeSemester = sem;
+                              if (!selectedSemesters.contains(sem)) {
+                                selectedSemesters.add(sem);
+                              }
+                            });
+                          },
+                        );
+                      }),
+                    ),
                   ),
                 ],
               ),

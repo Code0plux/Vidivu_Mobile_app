@@ -13,6 +13,8 @@ import '/core/components/topic_tile.dart';
 import '/components/drawer_widget.dart';
 import 'attendance_tracker.dart';
 import 'marking_system.dart';
+import 'problem_solving_page.dart';
+import 'project_guidance_page.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
@@ -26,6 +28,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   String userName = "";
   bool isLoadingName = true;
+  String userRole = "";
 
   @override
   void initState() {
@@ -35,31 +38,15 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _loadUserName() async {
     try {
-      final token = await TokenService.getToken();
-      if (token == null) {
+      final userData = await TokenService.getUserData();
+      if (userData != null) {
+        final firstName = userData['firstName'] ?? '';
+        final lastName = userData['lastName'] ?? '';
+        final role = userData['role'] ?? '';
         setState(() {
-          userName = "User";
-          isLoadingName = false;
-        });
-        return;
-      }
-
-      // Use the same endpoint as marking system
-      final response = await http.get(
-        Uri.parse('${ApiUrl.baseUrl}/api/students/scores'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-
-      if (response.statusCode == 200 && mounted) {
-        final data = json.decode(response.body);
-        final studentData = data['data'];
-        final name = studentData['name'] ?? 'User';
-        
-        setState(() {
-          userName = name;
+          userName = '$firstName $lastName'.trim();
+          if (userName.isEmpty) userName = 'User';
+          userRole = role;
           isLoadingName = false;
         });
       } else {
@@ -84,7 +71,7 @@ class _HomePageState extends State<HomePage> {
     var size = MediaQuery.of(context).size;
 
     return Scaffold(
-      endDrawer: DrawerWidget(),
+      endDrawer: const DrawerWidget(isSeniorPage: false),
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -243,16 +230,51 @@ class _HomePageState extends State<HomePage> {
 
               const SizedBox(height: 18),
 
+              if (userRole != 'senior')
+                _FeatureCard(
+                  key: const ValueKey("cgpa_calculator"),
+                  title: "CGPA Calculator",
+                  subtitle: "Calculate and track your semester grades and CGPA.",
+                  icon: Icons.calculate,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => MarkingSystemPage(),
+                      ),
+                    );
+                  },
+                ),
+
+              const SizedBox(height: 18),
+
               _FeatureCard(
-                key: const ValueKey("cgpa_calculator"),
-                title: "CGPA Calculator",
-                subtitle: "Calculate and track your semester grades and CGPA.",
-                icon: Icons.calculate,
+                key: const ValueKey("problem_solving"),
+                title: "Problem Solving",
+                subtitle: "Practice coding problems by difficulty and category.",
+                icon: Icons.code,
                 onTap: () {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => MarkingSystemPage(),
+                      builder: (context) => const ProblemSolvingPage(),
+                    ),
+                  );
+                },
+              ),
+
+              const SizedBox(height: 18),
+
+              _FeatureCard(
+                key: const ValueKey("project_guidance"),
+                title: "Project Guidance",
+                subtitle: "Explore senior projects with GitHub and live demos.",
+                icon: Icons.folder_special,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ProjectGuidancePage(),
                     ),
                   );
                 },

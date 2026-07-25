@@ -9,12 +9,12 @@ ThemeData darkMode = ThemeData(
   ),
   colorScheme: const ColorScheme.dark(
     surface: Color(0xFF121212),
-    primary: Color(0xFFBBBBBB),
+    primary: Color(0xFF4CAF50),
     secondary: Color(0xFF888888),
-    tertiary: Color(0xFF666666),
+    tertiary: Color(0xFF4CAF50),
     inversePrimary: Color(0xFFCCCCCC),
     onSurface: Color(0xFFE0E0E0),
-    onPrimary: Color(0xFF000000),
+    onPrimary: Color(0xFFFFFFFF),
     outline: Color(0xFF424242),
     surfaceVariant: Color(0xFF1E1E1E),
   ),
@@ -32,7 +32,7 @@ ThemeData darkMode = ThemeData(
   inputDecorationTheme: InputDecorationTheme(
     filled: true,
     fillColor: const Color(0xFF1E1E1E),
-    prefixIconColor: const Color(0xFFBBBBBB),
+    prefixIconColor: const Color(0xFF4CAF50),
     hintStyle: const TextStyle(color: Color(0xFF757575)),
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
@@ -44,7 +44,7 @@ ThemeData darkMode = ThemeData(
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: Color(0xFFBBBBBB), width: 2),
+      borderSide: const BorderSide(color: Color(0xFF4CAF50), width: 2),
     ),
   ),
   cardTheme: const CardThemeData(
@@ -55,13 +55,13 @@ ThemeData darkMode = ThemeData(
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      backgroundColor: const Color(0xFF333333),
-      foregroundColor: const Color(0xFFE0E0E0),
+      backgroundColor: const Color(0xFF4CAF50),
+      foregroundColor: const Color(0xFFFFFFFF),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
   ),
   iconTheme: const IconThemeData(
-    color: Color(0xFFE0E0E0),
+    color: Color(0xFF4CAF50),
   ),
   dividerColor: const Color(0xFF424242),
 );

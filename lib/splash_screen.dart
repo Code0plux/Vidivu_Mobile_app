@@ -4,6 +4,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:vidivu_app/auth/data/token_service.dart';
 import 'package:vidivu_app/auth/presentation/pages/auth_page.dart';
 import 'package:vidivu_app/core/presentation/pages/home_page.dart';
+import 'package:vidivu_app/core/presentation/pages/senior_dashboard.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -70,13 +71,20 @@ class _SplashScreenState extends State<SplashScreen>
     final isLoggedIn = await TokenService.isLoggedIn();
 
     if (mounted) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) =>
-              isLoggedIn ? const HomePage() : const AuthPage(),
-        ),
-      );
+      if (isLoggedIn) {
+        final role = await TokenService.getUserRole();
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => role == 'senior' ? const SeniorDashboard() : const HomePage(),
+          ),
+        );
+      } else {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const AuthPage()),
+        );
+      }
     }
   }
 

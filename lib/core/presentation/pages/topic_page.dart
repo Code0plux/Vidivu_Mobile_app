@@ -137,7 +137,7 @@ class _TopicPageState extends State<TopicPage> with SingleTickerProviderStateMix
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(16),
                                     ),
-                                    backgroundColor: theme.colorScheme.secondary,
+                                    backgroundColor: theme.colorScheme.primary,
                                   ),
                                 onPressed: () async {
   try {

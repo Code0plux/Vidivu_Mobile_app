@@ -7,7 +7,7 @@ import 'theme/theme_cubit.dart';
 import 'splash_screen.dart';
 
 void main() async {
-  final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  final widgetsBinding = WidgetsFlutterBinding.ensureInitialized(); 
   
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   

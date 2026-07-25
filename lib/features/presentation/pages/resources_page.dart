@@ -45,10 +45,10 @@ class _ResourcesPageState extends State<ResourcesPage> {
             data.map((e) => Semester.fromJson(e as Map<String, dynamic>)).toList();
 
         setState(() {
-          semesters = parsed;
+          semesters = parsed..sort((a, b) => a.semId.compareTo(b.semId));
           isLoading = false;
           if (semesters.isNotEmpty && activeSemester == 0) {
-            activeSemester = semesters.first.semId;
+            activeSemester = 1;
           }
         });
       } else {

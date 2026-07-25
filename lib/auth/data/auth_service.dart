@@ -28,7 +28,10 @@ class AuthService {
         if (response.statusCode == 201 || response.statusCode == 200) {
       final data = jsonDecode(response.body);
       final token = data['token'];
-      await TokenService.saveToken(token);
+      if (token != null) {
+        await TokenService.saveToken(token);
+        await TokenService.saveUserData(data['user']);
+      }
       return User.fromJson(data['user']);
     } else {
       throw Exception('Registration failed: ${response.body}');
@@ -50,6 +53,7 @@ Future<User?> loginUser(String email, String password) async {
     final token = data['token'];
 
     await TokenService.saveToken(token);
+    await TokenService.saveUserData(data['user']);
 
     return User.fromJson(data['user']);
   } else {

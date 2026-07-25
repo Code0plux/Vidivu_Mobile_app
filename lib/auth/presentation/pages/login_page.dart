@@ -7,6 +7,7 @@ import 'package:vidivu_app/auth/presentation/pages/register_page.dart';
 import 'package:vidivu_app/components/button_widget.dart';
 import 'package:vidivu_app/components/text_field_widget.dart';
 import 'package:vidivu_app/core/presentation/pages/home_page.dart';
+import 'package:vidivu_app/core/presentation/pages/senior_dashboard.dart';
 
 import '../../../constant/api_url.dart';
 
@@ -94,10 +95,17 @@ class _LoginPageState extends State<LoginPage> {
       final user = await _authService.loginUser(email, password);
 
       if (user != null) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const HomePage()),
-        );
+        if (user.role == 'senior') {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const SeniorDashboard()),
+          );
+        } else {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const HomePage()),
+          );
+        }
       }
     } catch (e) {
       setState(() => generalError = _getErrorMessage(e.toString()));
